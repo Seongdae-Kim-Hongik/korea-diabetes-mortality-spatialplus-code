@@ -1,0 +1,34 @@
+{
+  "study_id": "korea-diabetes-mortality-spatialplus-2011-2024",
+  "outcome": "ICD-10 E10-E14 underlying diabetes mellitus deaths across 229 Korean districts (2011-2024)",
+  "analytic_rows": 3200,
+  "family": "nbinomial",
+  "offset": "log(E_it) indirect age-sex expected deaths",
+  "models": [
+    "M0_Null_BYM2",
+    "M1_Main_BYM2",
+    "M2_KnorrHeld_ST",
+    "M3_SpatialPlus",
+    "M4_WithinBetween_Mundlak",
+    "M5_NegativeControl",
+    "M6a_PreCOVID",
+    "M6b_PostCOVID",
+    "M6c_CensusYears"
+  ],
+  "covariates": [
+    "university_graduate_share",
+    "general_recipient_rate",
+    "urban_population_share",
+    "pop80_share",
+    "smoking_rate",
+    "public_sport_fac_per100k",
+    "obesity_rate",
+    "walking_rate",
+    "physicians_per_1000",
+    "high_risk_drinking",
+    "fiscal_autonomy",
+    "sex_ratio"
+  ],
+  "negative_control": "hit_and_run_rate",
+  "inla_threads": "1:1"
+}
